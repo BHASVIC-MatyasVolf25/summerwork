@@ -12,6 +12,7 @@ public class Ship extends Actor
      * Act - do whatever the Ship wants to do. This method is called whenever
      * the 'Act' or 'Run' button gets pressed in the environment.
      */
+    private int health = 3;
     boolean canFire = true;
     // cant find an image of a cannon so using this ship instead
     public Ship()
@@ -36,7 +37,7 @@ public class Ship extends Actor
             setLocation(getX() + 5, getY());
         }
     }
-        public void fireBullet()
+    public void fireBullet()
     {
         // this is so you cant rapid fire and have to click the space bar down every time you want to shoot rather than just holding it down to shoot a lot of bullets
         if(Greenfoot.isKeyDown("space") && canFire == true)
@@ -47,6 +48,32 @@ public class Ship extends Actor
         else if(!Greenfoot.isKeyDown("space"))
         {
             canFire = true;
+        }
+    }
+    public void healthChange()
+    {
+        //if player gets hit, -1 hp. if hp=0, the program ends
+        Actor bomb = getOneIntersectingObject(Bomb.class);
+        if (bomb != null)
+        {
+            int currentHealth = this.health;
+            setHealth(currentHealth - 1);
+        }
+        if (this.health == 0)
+        {
+            Greenfoot.stop();
+        }
+    }
+    public void setHealth(int health)
+    {
+        //makes sure health cant be negative
+        if (health < 0)
+        {
+            this.health = 0;
+        }
+        else
+        {
+            this.health = health;
         }
     }
 }

@@ -20,6 +20,14 @@ public class Enemy extends Actor
     }
     public void act()
     {
-        // Add your action code here.
+        fireBulletEnemy();
+    }
+    public void fireBulletEnemy()
+    {
+        //rng for if the enemy shoots
+        if(Greenfoot.getRandomNumber(360) == 1)
+        {
+            getWorld().addObject(new Bomb(),getX(), getY() - 50);
+        }
     }
 }
