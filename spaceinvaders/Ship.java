@@ -13,7 +13,7 @@ public class Ship extends Actor
      * the 'Act' or 'Run' button gets pressed in the environment.
      */
     private int health = 3;
-    boolean canFire = true;
+    private boolean canFire = true;
     // cant find an image of a cannon so using this ship instead
     public Ship()
     {
@@ -24,6 +24,7 @@ public class Ship extends Actor
     {
         moveAround();
         fireBullet();
+        healthChange();
     }
     public void moveAround()
     {
@@ -47,21 +48,30 @@ public class Ship extends Actor
         }
         else if(!Greenfoot.isKeyDown("space"))
         {
-            canFire = true;
+            boolean now = this.canFire;
+            setCanFire(canFire = true);
         }
     }
     public void healthChange()
     {
-        //if player gets hit, -1 hp. if hp=0, the program ends
+        //if player gets hit, -1 hp if hp=0, the you died screen loads
         Actor bomb = getOneIntersectingObject(Bomb.class);
+        Actor enemy = getOneIntersectingObject(Enemy.class);
         if (bomb != null)
         {
             int currentHealth = this.health;
             setHealth(currentHealth - 1);
         }
+        if (enemy != null)
+        {
+            //insta kill if the enemy hits you
+            int currentHealth = this.health;
+            setHealth(currentHealth - 3);
+        }
         if (this.health == 0)
         {
-            Greenfoot.stop();
+            YouDied dead = new YouDied();
+            Greenfoot.setWorld(dead);
         }
     }
     public void setHealth(int health)
@@ -75,5 +85,13 @@ public class Ship extends Actor
         {
             this.health = health;
         }
+    }
+    public boolean getCanFire()
+    {
+        return canFire;
+    }
+    public void setCanFire(boolean canFire)
+    {
+        this.canFire = canFire;
     }
 }

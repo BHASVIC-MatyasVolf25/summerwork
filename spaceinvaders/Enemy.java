@@ -21,13 +21,27 @@ public class Enemy extends Actor
     public void act()
     {
         fireBulletEnemy();
+        moveDown();
     }
     public void fireBulletEnemy()
     {
         //rng for if the enemy shoots
-        if(Greenfoot.getRandomNumber(360) == 1)
+        if(Greenfoot.getRandomNumber(180) == 1)
         {
             getWorld().addObject(new Bomb(),getX(), getY() - 50);
+        }
+    }
+    public void moveDown()
+    {
+        setLocation(getX(), getY() + 3);
+        Actor ship = getOneIntersectingObject(Ship.class);
+        if (getY() == 599)
+        {
+            getWorld().removeObject(this);
+        }
+        else if (ship != null)
+        {
+            getWorld().removeObject(this);
         }
     }
 }

@@ -8,6 +8,7 @@ import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
  */
 public class Bullet extends Actor
 {
+    private int score = 0;
     public Bullet()
     {
         // constructor to resize the bullet so that its not too large
@@ -35,5 +36,13 @@ public class Bullet extends Actor
         {
             getWorld().removeObject(this);
         }
+    }
+    public int getScore()
+    {
+        return score;
+    }
+    public void setScore(int score)
+    {
+        this.score = score;
     }
 }
