@@ -22,8 +22,6 @@ public class PlayScreen extends World
     {
         Ship ship = new Ship();
         addObject(ship,293,546);
-        Scoreboard scoreboard = new Scoreboard();
-        addObject(scoreboard, 200, 100);
     }
     public void act()
     {

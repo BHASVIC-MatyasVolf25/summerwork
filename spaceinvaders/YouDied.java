@@ -8,7 +8,6 @@ import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
  */
 public class YouDied extends World
 {
-
     /**
      * Constructor for objects of class YouDied.
      * 
