@@ -8,6 +8,8 @@ import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
  */
 public class PlayScreen extends World
 {
+    private static int score = 0;
+    private static int highScore = 0;
     /**
      * Constructor for objects of class PlayScreen.
      * 
@@ -16,6 +18,8 @@ public class PlayScreen extends World
     {    
         // Create a new world with 600x400 cells with a cell size of 1x1 pixels.
         super(600, 600, 1);
+        score = 0;
+        updateScore();
         prepare();
     }
     private void prepare()
@@ -35,4 +39,26 @@ public class PlayScreen extends World
             addObject(new Enemy(), Greenfoot.getRandomNumber(600), 0);
         }
     }
+    public void addScore()
+    {
+        score++;
+        if (score > highScore)
+        {
+            highScore = score;
+        }
+        updateScore();
+    }
+    public void updateScore()
+    {
+        showText("score: "+score,60,60);
+    }
+    public static int getScore()
+    {
+        return score;
+    }
+    public static int getHighScore()
+    {
+        return highScore;
+    }
 }
+

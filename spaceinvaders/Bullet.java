@@ -24,10 +24,12 @@ public class Bullet extends Actor
     public void moveUp()
     {
         setLocation(getX(), getY() - 5);
-        //the following removes both the bullet and the enemy when they touch eachother
         Actor enemy = getOneIntersectingObject(Enemy.class);
         if (enemy != null)
         {
+            //adds score before removing the bullet and the enemy
+            PlayScreen world = (PlayScreen) getWorld();
+            world.addScore();
             getWorld().removeObject(enemy);
             getWorld().removeObject(this);
         }

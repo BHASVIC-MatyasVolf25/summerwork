@@ -16,6 +16,7 @@ public class YouDied extends World
     {    
         // Create a new world with 600x400 cells with a cell size of 1x1 pixels.
         super(600, 600, 1);
+        showText("high score: " + PlayScreen.getHighScore(), 300, 200);
         prepare();
     }
     public void prepare()
